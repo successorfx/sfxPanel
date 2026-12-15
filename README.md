@@ -16,6 +16,13 @@ sfxPanel is the administration panel for VI:MP community servers. This repositor
 | Notifications and in-game UI | [NUI state](nui/src/state/server.state.ts) | `npm run build -w nui` |
 | Game detection and monitoring | [Lua](resource/shared.lua) and [TypeScript](resource_ts/tests/state.test.ts) | `npm run test -w resource_ts -- --run` |
 
+### Check notification placement
+
+Run `npm run test -w nui -- --run` after installing dependencies. These tests run
+without the game or a local server. The menu accepts `top` or `bottom` followed by
+a hyphen and `left`, `center` or `right`. Missing or malformed values, including
+`top-left-extra`, use `top-center`.
+
 ### Run the resource tests
 
 Use Node.js 22 with npm. From the repository root, run
