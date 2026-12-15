@@ -99,6 +99,57 @@ suite('filterTermLine', () => {
         });
     });
 
+    suite('copy option matrix', () => {
+        // Literal synthetic lines (already sanitized) so the expectations do not depend on locale or timezone
+        const tag = '[             TXADMIN] ';
+        const unicodeMessage = 'Jugadora «Ñandú» se unió 🚗 — 测试 ✓';
+        const cases = [
+            // 24-hour timestamp, ASCII message
+            { name: '24h ascii', ts: '14:00:00 ', tag, content: 'Scanning resources.' },
+            // 12-hour timestamp, Unicode message (accents, emoji, CJK)
+            { name: '12h unicode', ts: '02:00:00 PM ', tag, content: unicodeMessage },
+            // 24-hour timestamp, Unicode message
+            { name: '24h unicode', ts: '00:00:00 ', tag, content: unicodeMessage },
+            // timestamp and tag with an empty message
+            { name: 'empty message', ts: '23:59:59 ', tag, content: '' },
+        ];
+        const toggles = [
+            { copyTimestamp: true, copyTag: true },
+            { copyTimestamp: true, copyTag: false },
+            { copyTimestamp: false, copyTag: true },
+            { copyTimestamp: false, copyTag: false },
+        ];
+        const table = cases.flatMap((c) => toggles.map((t) => ({
+            ...c,
+            ...t,
+            input: c.ts + c.tag + c.content,
+            expected: (t.copyTimestamp && t.copyTag)
+                ? c.ts + c.tag + c.content
+                : (t.copyTimestamp ? c.ts : '') + (t.copyTag ? c.tag : '') + c.content,
+        })));
+
+        it.each(table)(
+            '$name with copyTimestamp=$copyTimestamp copyTag=$copyTag',
+            ({ input, copyTimestamp, copyTag, expected }) => {
+                expect(fnc(input, copyTimestamp, copyTag)).toEqual(expected);
+            }
+        );
+
+        it.each(toggles)(
+            'keeps an empty line empty with copyTimestamp=$copyTimestamp copyTag=$copyTag',
+            ({ copyTimestamp, copyTag }) => {
+                expect(fnc('', copyTimestamp, copyTag)).toEqual('');
+            }
+        );
+
+        it.each(toggles)(
+            'keeps a Unicode line without prefix intact with copyTimestamp=$copyTimestamp copyTag=$copyTag',
+            ({ copyTimestamp, copyTag }) => {
+                expect(fnc(unicodeMessage, copyTimestamp, copyTag)).toEqual(unicodeMessage);
+            }
+        );
+    });
+
     suite('comprehensive example tests', () => {
         it('should handle all example lines with base options (copyTimestamp: true, copyTag: true)', () => {
             for (const [_key, input] of Object.entries(exampleLines)) {
