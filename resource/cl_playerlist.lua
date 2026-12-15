@@ -78,9 +78,11 @@ RegisterNetEvent('txcl:plist:setDetailed', function(players, admins)
     -- print("========== EVENT setDetailedPlayerlist")
     -- print(json.encode(players)) -- [[id, health, vType, xCoord, yCoord, name]]
     -- print("------------------------------------")
-    local myID = GetPlayerServerId(PlayerId())
-    local myPed = PlayerPedId()
-    local myCoords = GetEntityCoords(myPed)
+    -- The menu can receive a snapshot before the local player has spawned.
+    local player = PlayerId and PlayerId()
+    local myID = player and player ~= -1 and GetPlayerServerId and GetPlayerServerId(player)
+    local myPed = PlayerPedId and PlayerPedId()
+    local myCoords = myPed and myPed ~= 0 and GetEntityCoords and GetEntityCoords(myPed)
 
     for _, playerData in pairs(players) do
         local pid = playerData[1]
@@ -89,12 +91,11 @@ RegisterNetEvent('txcl:plist:setDetailed', function(players, admins)
         -- Set inbound data
         if localPlayer == nil then
             debugPrint("Playerlist: received detailed info for player "..pidStr.." not present in local playerlist")
-            requirePlayerNames = true
+            if not playerData[6] then requirePlayerNames = true end
             LOCAL_PLAYERLIST[pidStr] = {
-                name = "unknown",
+                name = playerData[6] or "unknown",
                 health = playerData[2],
-                vType = vTypeMap[tostring(playerData[3])] or "unknown",
-                admin = false
+                vType = vTypeMap[tostring(playerData[3])] or "unknown"
             }
         else
             LOCAL_PLAYERLIST[pidStr].health = playerData[2]
@@ -105,7 +106,8 @@ RegisterNetEvent('txcl:plist:setDetailed', function(players, admins)
             end
         end
 
-        --Mark as updated
+        -- Admin badges are rebuilt from the current snapshot below.
+        LOCAL_PLAYERLIST[pidStr].admin = false
         LOCAL_PLAYERLIST[pidStr].inLastUpdate = true
 
         -- Getting distance + health for RedM
@@ -113,11 +115,11 @@ RegisterNetEvent('txcl:plist:setDetailed', function(players, admins)
         if pid == myID then
             LOCAL_PLAYERLIST[pidStr].dist = 0
             if IS_REDM then
-                LOCAL_PLAYERLIST[pidStr].health = GetPedHealthPercent(myPed)
+                LOCAL_PLAYERLIST[pidStr].health = myPed and myPed ~= 0 and GetPedHealthPercent(myPed) or -1
             end
         else
             --calc distance (onesync only, 2d only)
-            if playerData[4] == nil or playerData[5] == nil then
+            if not myCoords or type(playerData[4]) ~= "number" or type(playerData[5]) ~= "number" then
                 LOCAL_PLAYERLIST[pidStr].dist = -1
             else
                 local remoteCoords = vector3(playerData[4], playerData[5], myCoords.z)
@@ -131,7 +133,7 @@ RegisterNetEvent('txcl:plist:setDetailed', function(players, admins)
                     LOCAL_PLAYERLIST[pidStr].health = -1
                 else
                     local remotePed = GetPlayerPed(remotePlayer)
-                    LOCAL_PLAYERLIST[pidStr].health = GetPedHealthPercent(remotePed)
+                    LOCAL_PLAYERLIST[pidStr].health = remotePed and remotePed ~= 0 and GetPedHealthPercent(remotePed) or -1
                 end
             end
         end
