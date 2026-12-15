@@ -19,12 +19,17 @@
     /* mod resolution. */
     "paths": {
       "@shared/*": ["../shared/*"],
+      "@core/*": ["../core/*"],
+      "@lib/*": ["../core/lib/*"],
+      "@modules/*": ["../core/modules/*"],
+      "@routes/*": ["../core/routes/*"],
+      "@locale/*": ["../locale/*"],
       "@nui/*": ["./*"]
     },
   },
   "include": ["src"],
   "references": [
     { "path": "./tsconfig.node.json" },
-    { "path": "../shared" }
+    { "path": "../core" }
   ]
 }

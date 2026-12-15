@@ -12,6 +12,7 @@ import scanMonitorFiles from '@lib/fxserver/scanMonitorFiles';
 const console = consoleFactory(modulename);
 
 //Consts & Helpers
+const reportsEnabled = false;
 const reportIdCache = new MemCache<string>(60);
 const maskedKeywords = ['key', 'license', 'pass', 'private', 'secret', 'token', 'webhook'];
 const maskString = (input: string) => input.replace(/\w/gi, 'x');
@@ -35,8 +36,9 @@ export default async function SendDiagnosticsReport(ctx: AuthedCtx) {
     };
     const sendTypedResp = (data: SuccessResp | GenericApiErrorResp) => ctx.send(data);
 
-    //FIXME: re-enable
-    return sendTypedResp({ error: 'The diagnostics report feature is temporarily disabled. Please check back later.' });
+    if (!reportsEnabled) {
+        return sendTypedResp({ error: 'The diagnostics report feature is temporarily disabled. Please check back later.' });
+    }
 
     //Rate limit (and cache) report submissions
     const cachedReportId = reportIdCache.get();

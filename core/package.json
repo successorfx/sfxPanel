@@ -7,8 +7,8 @@
     "build": "cd ../ && tsx scripts/build/publish.ts",
     "dev": "cd ../ && tsx scripts/build/dev.ts",
     "test": "vitest",
-    "typecheck": "tsc -p tsconfig.json --noEmit | node ../scripts/typecheck-formatter.js",
-    "typecheck:full": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "npm run typecheck:full",
+    "typecheck:full": "tsc -p tsconfig.json --noEmit --tsBuildInfoFile ../.tsc/core.typecheck.tsbuildinfo",
     "lint": "eslint ./**",
     "lint:count": "eslint ./** -f ../scripts/lint-formatter.js",
     "lint:fix": "eslint ./** --fix",
@@ -66,6 +66,7 @@
   },
   "devDependencies": {
     "@types/bytes": "^3.1.4",
+    "@types/cookie": "0.6.0",
     "@types/d3-array": "^3.2.1",
     "@types/dateformat": "^5.0.2",
     "@types/ejs": "^3.1.5",

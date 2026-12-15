@@ -214,6 +214,7 @@ export default class AdminStore {
 
     /**
      * Returns a list of admins and permissions
+     * @returns {{ name: string, master: boolean, providers: Partial<Record<'citizenfx' | 'discord', { identifier: string }>>, permissions: string[] }[]}
      */
     getAdminsList() {
         if (this.admins == false) return [];

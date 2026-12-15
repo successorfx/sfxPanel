@@ -25,11 +25,13 @@
       "@lib/*": ["./lib/*"],
       "@modules/*": ["./modules/*"],
       "@routes/*": ["./routes/*"],
-      "@core/*": ["./*"]
+      "@core/*": ["./*"],
+      "@locale/*": ["../locale/*"]
     },      
                                 
     /* Allow JavaScript files to be a part of your program. Use the 'checkJS' option to get errors from these files. */
     "allowJs": true,
+    "resolveJsonModule": true,
 
     /* Specify an output folder for all emitted files. */
     "outDir": "../.tsc/core",
@@ -55,11 +57,10 @@
     /* Skip type checking all .d.ts files. */
     "skipLibCheck": true
   },
+  // Shared API types refer to backend schemas, so core owns both sets of declarations.
   "include": [
     "**/*",
     "../shared/",
-  ],
-  "references": [
-    { "path": "../shared" }
+    "../locale/*.json"
   ]
 }

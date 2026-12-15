@@ -4,12 +4,16 @@
     "skipLibCheck": true,
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    "rootDir": "..",
+    "outDir": "../.tsc/panel-vite"
   },
   "include": [
     "vite.config.ts",
     "../scripts/build/config.ts",
-    "../scripts/build/utils.ts",
-    "../shared/txDevEnv.ts",
+    "../scripts/build/utils.ts"
+  ],
+  "references": [
+    { "path": "../core" }
   ]
 }

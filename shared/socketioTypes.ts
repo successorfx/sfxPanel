@@ -1,7 +1,7 @@
 import { SvRtPerfThreadNamesType } from "@core/modules/Metrics/svRuntime/config";
 import { SvRtNodeMemoryType, SvRtPerfBoundariesType } from "@core/modules/Metrics/svRuntime/perfSchemas";
 import type { ReactAuthDataType } from "./authApiTypes";
-import type { UpdateDataType } from "./otherTypes";
+import type { TxConfigs, UpdateDataType } from "./otherTypes";
 import { DiscordBotStatus, TxConfigState, type FxMonitorHealth } from "./enums";
 
 /**
@@ -19,7 +19,7 @@ export type GlobalStatusType = {
         uptime: number;
         health: FxMonitorHealth;
         healthReason: string;
-        whitelist: 'disabled' | 'adminOnly' | 'approvedLicense' | 'discordMember' | 'discordRoles';
+        whitelist: TxConfigs['whitelist']['mode'];
     };
     scheduler: {
         nextRelativeMs: number;

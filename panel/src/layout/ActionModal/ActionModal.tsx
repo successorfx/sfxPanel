@@ -10,7 +10,6 @@ import { HistoryActionModalResp, HistoryActionModalSuccess } from "@shared/histo
 import ActionIdsTab from "./ActionIdsTab";
 import ActionInfoTab from "./ActionInfoTab";
 import ActionModifyTab from "./ActionModifyTab";
-import ActionDeleteTab from "./ActionDeleteTab";
 import { ModalContent, ModalTabMessage, ModalTabsList, ModalTabWrapper, type ModalTabInfo } from "@/components/modal-tabs";
 
 
@@ -110,18 +109,19 @@ export default function ActionModal() {
         const displayName = modalData.action.playerName !== false
             ? <span>{modalData.action.playerName}</span>
             : <span className="italic opacity-75">unknown player</span>;
-        if (modalData.action.type === 'ban') {
+        const actionType = modalData.action.type;
+        if (actionType === 'ban') {
             pageTitle = <>
                 <span className="text-destructive-inline font-mono mr-2">[{modalData.action.id}]</span>
                 Banned {displayName}
             </>;
-        } else if (modalData.action.type === 'warn') {
+        } else if (actionType === 'warn') {
             pageTitle = <>
                 <span className="text-warning-inline font-mono mr-2">[{modalData.action.id}]</span>
                 Warned {displayName}
             </>;
         } else {
-            throw new Error(`Unknown action type: ${modalData.action.type}`);
+            throw new Error(`Unknown action type: ${actionType}`);
         }
     } else if (modalError) {
         pageTitle = <span className="text-destructive-inline">Error!</span>;

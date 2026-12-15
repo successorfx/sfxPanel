@@ -15,6 +15,9 @@ if (!txDevEnv.FXSERVER_PATH) {
 }
 
 const baseConfig = {
+    resolve: {
+        alias: { '@locale': path.resolve(__dirname, '../locale') },
+    },
     build: {
         emptyOutDir: true,
         reportCompressedSize: false,

@@ -1,5 +1,3 @@
-import type { DeepReadonly } from 'utility-types';
-
 /**
  * The type of the TXDEV_ env variables
  */
@@ -30,71 +28,49 @@ export type TxDevEnvType = {
     EXT_STATS_HOST?: string,
     LAUNCH_ARGS?: string[],
 };
-type EnvConfigsType<T> = {
-    default?: T | T[],
-    parser?: (val: string) => T | T[] | undefined,
-};
-type EnvConfigs = {
-    [K in keyof TxDevEnvType]: EnvConfigsType<TxDevEnvType[K]>
+type EnvParsers = {
+    [K in keyof TxDevEnvType]-?: (value: string) => TxDevEnvType[K]
 };
 
 
 /**
  * Configuration for the TXDEV_ env variables
  */
-const envConfigs = {
-    SRC_PATH: {},
-    FXSERVER_PATH: {},
-    VITE_URL: {
-        default: 'http://localhost:40122',
+const readString = (value: string) => value;
+const envParsers: EnvParsers = {
+    SRC_PATH: readString,
+    FXSERVER_PATH: readString,
+    VITE_URL: readString,
+    TXAPI_URL: (value) => value.replace(/\/+$/, '') || undefined,
+    ENABLED: Boolean,
+    VERBOSE: Boolean,
+    CFXKEY: readString,
+    STEAMKEY: readString,
+    EXT_STATS_HOST: readString,
+    LAUNCH_ARGS: (value) => {
+        const args = value.split(/\s+/).filter(Boolean);
+        return args.length ? args : undefined;
     },
-    TXAPI_URL: {
-        parser: (val) => val.replace(/\/+$/, '') || undefined,
-    },
-
-    ENABLED: {
-        default: false,
-        parser: (val) => Boolean(val)
-    },
-    VERBOSE: {
-        default: false,
-        parser: (val) => Boolean(val)
-    },
-    CFXKEY: {},
-    STEAMKEY: {},
-    EXT_STATS_HOST: {},
-    LAUNCH_ARGS: {
-        parser: (val) => {
-            const filtered = val.split(/\s+/).filter(Boolean);
-            return filtered.length ? filtered : undefined;
-        }
-    },
-} satisfies EnvConfigs;
+};
 
 
 /**
  * Parses the TXDEV_ env variables
  */
 export const parseTxDevEnv = () => {
-    //@ts-ignore will be filled below
-    const txDevEnv: TxDevEnvType = {};
-    for (const key of Object.keys(envConfigs)) {
-        const keyConfig = envConfigs[key as keyof TxDevEnvType];
-        const value = process.env[`TXDEV_` + key];
-        if (value === undefined) {
-            if ('default' in keyConfig) {
-                txDevEnv[key] = keyConfig.default;
-            }
-        } else {
-            if ('parser' in keyConfig) {
-                const parsed = keyConfig.parser(value);
-                if (parsed !== undefined) {
-                    txDevEnv[key] = parsed;
-                }
-            } else {
-                txDevEnv[key] = value;
-            }
-        }
+    const txDevEnv: TxDevEnvType = {
+        VITE_URL: 'http://localhost:40122',
+        ENABLED: false,
+        VERBOSE: false,
+    };
+    const parseValue = <K extends keyof TxDevEnvType>(key: K, parser: (value: string) => TxDevEnvType[K]) => {
+        const value = process.env[`TXDEV_${key}`];
+        if (value === undefined) return;
+        const parsed = parser(value);
+        if (parsed !== undefined) txDevEnv[key] = parsed;
+    };
+    for (const key of Object.keys(envParsers) as (keyof TxDevEnvType)[]) {
+        parseValue(key, envParsers[key]);
     }
     return txDevEnv;
 }

@@ -18,21 +18,23 @@
     "strict": true,
     "noFallthroughCasesInSwitch": true,
     "composite": true,
+    "tsBuildInfoFile": "../.tsc/panel/typecheck.tsbuildinfo",
 
     /* From shadcn docs */
     "baseUrl": ".",
     "paths": {
       "@shared/*": ["../shared/*"],
+      "@core/*": ["../core/*"],
+      "@lib/*": ["../core/lib/*"],
+      "@modules/*": ["../core/modules/*"],
+      "@routes/*": ["../core/routes/*"],
+      "@locale/*": ["../locale/*"],
       "@/*": ["./src/*"],
     }
   },
-  "include": [
-    "src/",
-    "../shared/"
-  ],
+  "include": ["src/"],
   "references": [
     { "path": "./tsconfig.node.json" },
-    { "path": "../core" },
-    { "path": "../shared" }
+    { "path": "../core" }
   ]
 }

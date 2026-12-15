@@ -3,12 +3,16 @@
     "composite": true,
     "module": "ESNext",
     "moduleResolution": "Node",
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    "rootDir": "..",
+    "outDir": "../.tsc/nui-vite"
   },
   "include": [
     "vite.config.ts",
     "../scripts/build/config.ts",
-    "../scripts/build/utils.ts",
-    "../shared/txDevEnv.ts",
+    "../scripts/build/utils.ts"
+  ],
+  "references": [
+    { "path": "../core" }
   ]
 }
