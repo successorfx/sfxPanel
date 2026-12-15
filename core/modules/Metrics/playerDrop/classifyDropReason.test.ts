@@ -179,3 +179,71 @@ suite('classifyDrop new mode', () => {
         expect(fnc('rsn', 'res', 7)).toEqual({category: false});
     });
 });
+
+
+suite('classifyDrop legacy mode edge cases', () => {
+    const fnc = (reason: string) => classifyDrop({
+        type: 'txAdminPlayerlistEvent',
+        event: 'playerDropped',
+        id: 0,
+        reason,
+    });
+
+    it('should treat blank reasons as empty, whatever the whitespace', () => {
+        for (const reason of ['', ' ', '\t', '\n', ' \t\r\n ']) {
+            expect(fnc(reason)).toEqual({
+                category: 'unknown',
+                cleanReason: '[tx:empty-reason]',
+            });
+        }
+    });
+
+    it('should match known categories regardless of case', () => {
+        expect(fnc('EXITING')).toEqual({ category: 'player' });
+        expect(fnc('qUiT: see you tomorrow')).toEqual({ category: 'player' });
+        expect(fnc('  Exiting  ')).toEqual({ category: 'player' });
+        expect(fnc('CONNECTION TIMED OUT.')).toEqual({ category: 'timeout' });
+        expect(fnc('Reliable Network Event OVERFLOW.')).toEqual({ category: 'security' });
+        expect(fnc('SERVER SHUTTING DOWN: maintenance')).toEqual({ category: false });
+    });
+
+    it('should keep the original casing in the clean reason of mixed-case crashes', () => {
+        const resp = fnc('GAME CRASHED: Synthetic Fault In TestModule');
+        expect(resp).toEqual({
+            category: 'crash',
+            cleanReason: 'Synthetic Fault In TestModule',
+        });
+        const translated = fnc('Game Crashed: UNHANDLED EXCEPTION: Synthetic Fault');
+        expect(translated).toEqual({
+            category: 'crash',
+            cleanReason: 'Unhandled exception: Synthetic Fault',
+        });
+    });
+
+    it('should fall back to unknown and keep short unknown reasons verbatim', () => {
+        const reason = 'Synthetic test reason #42 (not a real drop message)';
+        expect(fnc(reason)).toEqual({
+            category: 'unknown',
+            cleanReason: reason,
+        });
+        //untrimmed input is preserved as received
+        expect(fnc('  Odd Reason  ')).toEqual({
+            category: 'unknown',
+            cleanReason: '  Odd Reason  ',
+        });
+    });
+
+    it('should not treat a known rule in the middle of a reason as player-initiated', () => {
+        //player rules are prefix-based, so this falls through to unknown
+        expect(fnc('Synthetic note: exiting soon').category).toBe('unknown');
+        //timeout rules are substring-based
+        expect(fnc('Synthetic note: connection timed out').category).toBe('timeout');
+    });
+
+    it('should truncate long unknown reasons with a marker', () => {
+        const resp = fnc('Synthetic '.repeat(100));
+        expect(resp.category).toBe('unknown');
+        expect(resp.cleanReason!.length).toBe(PDL_UNKNOWN_REASON_CHAR_LIMIT);
+        expect(resp.cleanReason!.endsWith('[truncated]')).toBe(true);
+    });
+});
