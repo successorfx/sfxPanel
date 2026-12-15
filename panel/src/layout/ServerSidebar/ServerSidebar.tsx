@@ -45,7 +45,7 @@ export function ServerSidebar({ isSheet }: ServerSidebarProps) {
                         'text-muted-foreground',
                         window.txConsts.txaVersion.includes('-') && 'text-destructive-inline font-semibold',
                     )}>
-                        tx: <strong>v{window.txConsts.txaVersion}</strong>
+                        sfxPanel · VI:MP Pre-Alpha · tx: <strong>v{window.txConsts.txaVersion}</strong>
                         &nbsp;|
                         fx: <strong>b{window.txConsts.fxsVersion}</strong>
                     </span>

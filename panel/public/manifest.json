@@ -1,7 +1,7 @@
 {
-  "name": "txAdmin",
-  "short_name": "txAdmin",
-  "description": "FiveM/RedM server management",
+  "name": "sfxPanel",
+  "short_name": "sfxPanel",
+  "description": "VI:MP server management",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1a1a1a",
