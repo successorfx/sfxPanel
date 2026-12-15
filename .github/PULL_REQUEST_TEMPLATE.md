@@ -1,3 +1,9 @@
+<!-- For a roadmap PR replace this line with Task: P01 using your actual ID. Remove this line for unrelated PRs. -->
+
+## Research
+
+Link the [board](https://github.com/successorfx/sfxPanel/issues/6) and your task or issue. Describe the current behavior, relevant public files and expected result. Keep the board open.
+
 ## VI:MP change
 
 What does this fix or add? Link the relevant issue.
