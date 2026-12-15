@@ -21,4 +21,29 @@ describe("announcement placement", () => {
       horizontal: "center",
     });
   });
+
+  it("parses a valid, an invalid and a valid position independently", () => {
+    const first = parseNotificationPosition("bottom-right");
+    const second = parseNotificationPosition("middle-left");
+    const third = parseNotificationPosition("bottom-right");
+
+    expect(first).toEqual({ vertical: "bottom", horizontal: "right" });
+    expect(second).toEqual({ vertical: "top", horizontal: "center" });
+    expect(third).toEqual({ vertical: "bottom", horizontal: "right" });
+
+    // Mutating the first result must not leak into later results
+    (first as { vertical: string }).vertical = "top";
+    (first as { horizontal: string }).horizontal = "left";
+
+    expect(third).toEqual({ vertical: "bottom", horizontal: "right" });
+    expect(parseNotificationPosition("bottom-right")).toEqual({ vertical: "bottom", horizontal: "right" });
+    expect(parseNotificationPosition("not-valid")).toEqual({ vertical: "top", horizontal: "center" });
+    expect(first).not.toBe(third);
+  });
+
+  it("returns a fresh fallback object on every invalid input", () => {
+    const a = parseNotificationPosition("invalid");
+    (a as { vertical: string }).vertical = "bottom";
+    expect(parseNotificationPosition("invalid")).toEqual({ vertical: "top", horizontal: "center" });
+  });
 });
