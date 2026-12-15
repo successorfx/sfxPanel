@@ -2,6 +2,8 @@
 
 The VI:MP pre-alpha is open for contributions in English and Spanish.
 
+For a scoped task, start at the [public roadmap](https://github.com/successorfx/sfxPanel/issues/6). Follow [AGENTS.md](AGENTS.md) for reservations, dependencies and PR evidence. For other work, follow the issue process below.
+
 1. Choose an [open issue](https://github.com/successorfx/sfxPanel/issues) and comment with the change you intend to test. Open a proposal first for larger features.
 2. Fork **successorfx/sfxPanel**. If GitHub shows an upstream fork, check the base repository and fetch **sfx/panel-base** from SuccessorFX before starting.
 3. Create a topic branch from **sfx/panel-base**. Keep the change small enough to test independently.

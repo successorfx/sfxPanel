@@ -2,6 +2,8 @@
 
 **SuccessorFX · Public pre-alpha**
 
+[Find a task or join the queue](https://github.com/successorfx/sfxPanel/issues/6) · [Contributor and agent guide](AGENTS.md)
+
 sfxPanel is the administration panel for VI:MP community servers. This repository brings the web panel, in-game interface and server monitor together so contributors can test changes locally. It builds on [txAdmin](https://github.com/citizenfx/txAdmin).
 
 [VI:MP](https://sfx.re/) · [Servers](https://sfx.re/servers) · [Docs](https://docs.sfx.re/) · [Server builds](https://docs.sfx.re/artifacts) · [Forum](https://forum.sfx.re/)
