@@ -58,9 +58,9 @@ const notiLocationSelector = selector<AnnounceNotiLocation>({
   key: "notiLocation",
   get: ({ get }) => {
     const notiTgtRaw = get(serverCtx).announceNotiPos;
-    const [vertical, horizontal] = notiTgtRaw.split("-");
-
     try {
+      const position = typeof notiTgtRaw === "string" ? notiTgtRaw : config.serverCtx.announceNotiPos;
+      const [vertical, horizontal] = position.split("-");
       return verifyNotiLocation({ vertical, horizontal });
     } catch (e) {
       console.error(e);

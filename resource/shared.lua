@@ -47,11 +47,13 @@ if envName == 'fxserver' then
   elseif gameConvar == 'gta5enhanced' then
     IS_FIVEM_GEN9 = true
     GAME_NAME = 'fivem'
+  elseif gameConvar == 'gta6' then
+    GAME_NAME = 'vimp'
   else
     error("Unknown gamename convar: " .. gameConvar)
   end
 else
-  GAME_NAME = envName
+  GAME_NAME = envName == 'gta6' and 'vimp' or envName
   if GAME_NAME == 'fivem' then
     IS_FIVEM_GEN9 = type(IsGameEnhancedVersion) == "function" and IsGameEnhancedVersion()
     IS_FIVEM_GEN8 = not IS_FIVEM_GEN9

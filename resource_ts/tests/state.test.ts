@@ -25,6 +25,7 @@ const clientStateBundle = bundle(clientOptions, {
 
 const gen8State = { GAME_NAME: 'fivem', IS_FIVEM: true, IS_REDM: false, IS_FIVEM_GEN8: true, IS_FIVEM_GEN9: false };
 const gen9State = { GAME_NAME: 'fivem', IS_FIVEM: true, IS_REDM: false, IS_FIVEM_GEN8: false, IS_FIVEM_GEN9: true };
+const vimpState = { GAME_NAME: 'vimp', IS_FIVEM: false, IS_REDM: false, IS_FIVEM_GEN8: false, IS_FIVEM_GEN9: false };
 const redmState = { GAME_NAME: 'redm', IS_FIVEM: false, IS_REDM: true, IS_FIVEM_GEN8: false, IS_FIVEM_GEN9: false };
 
 /**
@@ -90,6 +91,7 @@ suite('server state', () => {
         [undefined, gen8State],
         ['gta5', gen8State],
         ['rdr3', redmState],
+        ['gta6', vimpState],
         ['gta5enhanced', gen9State],
     ])('detects the game from gamename %s', (gamename, expected) => {
         const convars = gamename ? { ...serverConvars, gamename } : serverConvars;
@@ -108,7 +110,7 @@ suite('server state', () => {
         const { logs, exitCode } = runServer(serverStateBundle, { ...serverConvars, gamename });
         expect(exitCode).toBe(999);
         expect(logs).toEqual([
-            `txAdmin resource fatal error: unknown gamename convar '${gamename}', expected 'gta5', 'rdr3' or 'gta5enhanced'.`,
+            `txAdmin resource fatal error: unknown gamename convar '${gamename}', expected 'gta5', 'rdr3', 'gta5enhanced' or 'gta6'.`,
         ]);
     });
 
@@ -180,6 +182,9 @@ suite('client state', () => {
         ['fivem', 1, gen9State],
         ['redm', undefined, redmState],
         ['redm', true, redmState],
+        ['gta6', undefined, vimpState],
+        ['gta6', true, vimpState],
+        ['vimp', undefined, vimpState],
     ])('detects the game from game name %s and IsGameEnhancedVersion %s', (gameName, isEnhanced, expected) => {
         const { state } = runClient(clientStateBundle, gameName, isEnhanced);
         expect(state).toEqual({ ...expected, RESOURCE_NAME: 'monitor', MENU_ENABLED: true });

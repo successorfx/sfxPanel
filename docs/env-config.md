@@ -47,8 +47,8 @@ The specific way to set up those variables vary from system to system, and there
     - <mark>NOTE:</mark> This variable takes priority over the deprecated `txDataPath` ConVar.
 - **TXHOST_GAME_NAME**
     - **Default value:** _undefined_.
-    - **Options:** `['fivem','redm']`.
-    - Restricts to only running either FiveM or RedM servers.
+    - **Options:** `['fivem', 'redm', 'vimp']`.
+    - For VI:MP set `TXHOST_GAME_NAME=vimp` and include `set gamename gta6` in `server.cfg`.
     - The setup page will only show recipes for the game specified
 - **TXHOST_MAX_SLOTS**
     - **Default value:** _undefined_.

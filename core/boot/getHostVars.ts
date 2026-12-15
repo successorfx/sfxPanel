@@ -22,8 +22,8 @@ export const hostEnvVarSchemas = {
         'DATA_PATH must be an absolute path'
     ),
     GAME_NAME: z.enum(
-        ['fivem', 'redm'],
-        { message: 'GAME_NAME must be either "gta5", "rdr3", or undefined' }
+        ['fivem', 'redm', 'vimp'],
+        { message: 'GAME_NAME must be "fivem", "redm", "vimp", or undefined' }
     ),
     MAX_SLOTS: z.coerce.number().int().positive(),
     QUIET_MODE: z.preprocess((val) => val === 'true', z.boolean()),

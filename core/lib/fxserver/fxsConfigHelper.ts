@@ -358,7 +358,7 @@ const validateCommands = async (parsedCommands: (ExecRecursionError | Command)[]
     const checkedInterfaces = new Map();
     let detectedGameName: string | undefined;
     const requiredGameName = txHostConfig.forceGameName
-        ? txHostConfig.forceGameName === 'fivem' ? 'gta5' : 'rdr3'
+        ? ({ fivem: 'gta5', redm: 'rdr3', vimp: 'gta6' } as const)[txHostConfig.forceGameName]
         : undefined;
 
     //To return
@@ -559,8 +559,8 @@ const validateCommands = async (parsedCommands: (ExecRecursionError | Command)[]
         }
     }
 
-    //Since gta5 is the default, we need to check TXHOST for redm
-    if (txHostConfig.forceGameName === 'redm' && detectedGameName !== 'rdr3') {
+    // Only GTA V can rely on the default when the convar is missing.
+    if (requiredGameName && requiredGameName !== 'gta5' && !detectedGameName) {
         const initFile = parsedCommands[0]?.file ?? 'unknown';
         hasHostConfigMessage = true;
         errors.add(

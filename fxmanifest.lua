@@ -3,10 +3,10 @@
 -- Official discord server: https://discord.gg/txAdmin
 
 author 'Tabarra'
-description 'The official FiveM/RedM server web/in-game management platform.'
-repository 'https://github.com/tabarra/txAdmin'
+description 'sfxPanel for VI:MP, based on txAdmin.'
+repository 'https://github.com/successorfx/sfxPanel'
 version 'REPLACE-VERSION'
-ui_label 'txAdmin'
+ui_label 'sfxPanel'
 
 fx_version 'cerulean'
 game 'common'

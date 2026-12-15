@@ -6,7 +6,7 @@ export { RESOURCE_NAME, MENU_ENABLED } from '../shared/sharedState';
 //NOTE: same logic as the server branch of resource/shared.lua
 //NOTE: gamename is unset on legacy fxserver (hence the default), and it is trusted as is
 const gameConvar = GetConvar('gamename', 'gta5');
-let gameName: 'fivem' | 'redm';
+let gameName: 'fivem' | 'redm' | 'vimp';
 let isFivemGen8 = false;
 let isFivemGen9 = false;
 if (gameConvar === 'rdr3') {
@@ -17,8 +17,10 @@ if (gameConvar === 'rdr3') {
 } else if (gameConvar === 'gta5enhanced') {
     isFivemGen9 = true;
     gameName = 'fivem';
+} else if (gameConvar === 'gta6') {
+    gameName = 'vimp';
 } else {
-    fatalError(`unknown gamename convar '${gameConvar}', expected 'gta5', 'rdr3' or 'gta5enhanced'.`);
+    fatalError(`unknown gamename convar '${gameConvar}', expected 'gta5', 'rdr3', 'gta5enhanced' or 'gta6'.`);
 }
 export const GAME_NAME = gameName;
 export const IS_FIVEM_GEN8 = isFivemGen8;

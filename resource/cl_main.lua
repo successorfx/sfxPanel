@@ -97,6 +97,10 @@ end)
 --- NOTE: Doing walk detection this way because IsPedRunning isn't reliable,
 --- and IsPedStopped is true even while teleporting.
 CreateThread(function()
+    -- Some hosts expose the panel before movement natives are available.
+    if not (PlayerPedId and IsPedStopped and IsPedWalking and IsPedRunning) then
+        return
+    end
     local minimumMoveCycles = 20 -- around 5 seconds of walking
     local moveCycles = 0
     local hasPedStartedWalking = false

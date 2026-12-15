@@ -2,8 +2,9 @@ export { RESOURCE_NAME, MENU_ENABLED } from '../shared/sharedState';
 
 //Setting game-specific vars
 //NOTE: same logic as the client branch of resource/shared.lua
-const envName = GetGameName();
-if (envName !== 'fivem' && envName !== 'redm') {
+const rawName = GetGameName();
+const envName = rawName === 'gta6' ? 'vimp' : rawName;
+if (envName !== 'fivem' && envName !== 'redm' && envName !== 'vimp') {
     throw new Error(`Unknown game name: ${envName}`);
 }
 let isFivemGen8 = false;
