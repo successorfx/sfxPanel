@@ -7,7 +7,7 @@ interface PlayerErrorBoundaryState {
 }
 
 export class PlayerModalErrorBoundary extends React.Component<
-  any,
+  React.PropsWithChildren,
   PlayerErrorBoundaryState
 > {
   public state = {
@@ -15,12 +15,8 @@ export class PlayerModalErrorBoundary extends React.Component<
     errorMessage: "Unknown Error Occurred",
   };
 
-  public constructor(props) {
-    super(props);
-  }
-
-  static getDerivedStateFromError(error) {
-    return { hasError: true, errorMessage: error.message };
+  static getDerivedStateFromError(error: unknown): PlayerErrorBoundaryState {
+    return { hasError: true, errorMessage: error instanceof Error ? error.message : String(error) };
   }
 
   render() {

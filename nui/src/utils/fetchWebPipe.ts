@@ -1,3 +1,4 @@
+import type { GenericApiErrorResp } from "@shared/genericApiTypes";
 import { isBrowserEnv } from "./miscUtils";
 
 const WEBPIPE_PATH = "https://monitor/WebPipe";
@@ -24,7 +25,7 @@ interface fetchWebPipeOpts<T> {
 export const fetchWebPipe = async <T = any>(
   path: ValidPath,
   options?: fetchWebPipeOpts<T>
-): Promise<T> => {
+): Promise<T | GenericApiErrorResp> => {
   const reqPath = WEBPIPE_PATH + path;
   const timeout = options?.timeout || PipeTimeout.MEDIUM;
 
@@ -49,7 +50,7 @@ export const fetchWebPipe = async <T = any>(
   clearTimeout(timeoutId);
 
   if (resp.status === 404) {
-    return false;
+    return { error: "Panel endpoint not found." };
   }
 
   return await resp.json();

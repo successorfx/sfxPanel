@@ -67,7 +67,7 @@ const DialogActionView: React.FC = () => {
   const playerPerms = usePermissionsValue();
   const setModalOpen = useSetPlayerModalVisibility();
   const { closeMenu, showNoPerms } = usePlayerModalContext();
-  if ("error" in playerDetails) return <DialogLoadError />;
+  if (!assocPlayer || "error" in playerDetails) return <DialogLoadError />;
 
   //Helper
   const handleGenericApiResponse = (

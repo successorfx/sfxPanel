@@ -1,4 +1,4 @@
-import { PlayerData, VehicleStatus } from "../hooks/usePlayerListListener";
+import { LuaPlayerData, VehicleStatus } from "../hooks/usePlayerListListener";
 import { arrayRandom } from "./miscUtils";
 
 export function mockPlayerData(players = 500) {
@@ -12,7 +12,7 @@ export function mockPlayerData(players = 500) {
     'Pig',
   ];
 
-  const playerData: PlayerData[] = [];
+  const playerData: LuaPlayerData[] = [];
   const statuses: VehicleStatus[] = [
     VehicleStatus.Biking,
     VehicleStatus.Boat,

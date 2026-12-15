@@ -86,13 +86,14 @@ const PlayerModal: React.FC<PlayerModalProps> = ({onClose}) => {
 
   if (!assocPlayer) return null;
 
-  const error = (playerDetails as any).error;
+  const error = "error" in playerDetails ? playerDetails.error : null;
+  const playerName = "player" in playerDetails ? playerDetails.player.displayName : assocPlayer.displayName;
 
   return (
     <>
       <DialogTitle style={{ borderBottom: "1px solid rgba(221,221,221,0.54)" }}>
         [{assocPlayer.id}]{" "}
-        {playerDetails?.player?.displayName ?? assocPlayer.displayName}
+        {playerName}
         <StyledCloseButton onClick={onClose} size="large">
           <Close />
         </StyledCloseButton>

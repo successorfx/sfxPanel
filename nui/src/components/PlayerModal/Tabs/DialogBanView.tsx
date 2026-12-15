@@ -65,7 +65,16 @@ const DialogBanView: React.FC = () => {
   const { showNoPerms } = usePlayerModalContext();
   const playerPerms = usePermissionsValue();
 
-  if (typeof assocPlayer !== "object") {
+  //Handling ban templates
+  const banTemplates: BanTemplatesDataType[] = "banTemplates" in playerDetails ? playerDetails.banTemplates : [];
+  const processedTemplates = useMemo(() => {
+    return banTemplates.map((template, index) => ({
+      id: template.id,
+      label: template.reason,
+    }));
+  }, [banTemplates]);
+
+  if (!assocPlayer || "error" in playerDetails) {
     return <DialogLoadError />;
   }
 
@@ -166,15 +175,6 @@ const DialogBanView: React.FC = () => {
       label: t("nui_menu.player_modal.ban.months"),
     },
   ];
-
-  //Handling ban templates
-  const banTemplates: BanTemplatesDataType[] = (playerDetails as any)?.banTemplates ?? [];
-  const processedTemplates = useMemo(() => {
-    return banTemplates.map((template, index) => ({
-      id: template.id,
-      label: template.reason,
-    }));
-  }, [banTemplates]);
 
   const handleTemplateChange = (event: React.SyntheticEvent, value: any, reason: string, details?: any) => {
     //reason = One of "createOption", "selectOption", "removeOption", "blur" or "clear".

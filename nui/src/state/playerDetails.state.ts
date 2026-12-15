@@ -1,7 +1,6 @@
 import {
   atom,
   selector,
-  useRecoilState,
   useRecoilValue,
   useSetRecoilState,
 } from "recoil";
@@ -9,36 +8,29 @@ import { fetchWebPipe } from "../utils/fetchWebPipe";
 import { debugLog } from "../utils/debugLog";
 import { MockedPlayerDetails } from "../utils/constants";
 import { PlayerData } from "../hooks/usePlayerListListener";
-import { PlayerModalResp, PlayerModalSuccess } from "@shared/playerApiTypes";
-import { GenericApiErrorResp } from "@shared/genericApiTypes";
+import { PlayerModalResp } from "@shared/playerApiTypes";
 
 const playerDetails = {
-  selectedPlayerData: selector<PlayerModalResp | undefined>({
+  selectedPlayerData: selector<PlayerModalResp>({
     key: "selectedPlayerDetails",
-    get: async ({ get }) => {
+    get: async ({ get }): Promise<PlayerModalResp> => {
       get(playerDetails.forcePlayerRefresh);
       const assocPlayer = get(playerDetails.associatedPlayer);
-      if (!assocPlayer) return;
+      if (!assocPlayer) return { error: "No player selected." };
       const assocPlayerId = assocPlayer.id;
 
-      const res: any = await fetchWebPipe<PlayerModalResp>(
+      const res = await fetchWebPipe<PlayerModalResp>(
         `/player?mutex=current&netid=${assocPlayerId}`,
         { mockData: MockedPlayerDetails }
       );
       debugLog("FetchWebPipe", res, "PlayerFetch");
 
-      if (res.error) {
-        return { error: (res as GenericApiErrorResp).error };
-      } else if (res.player) {
-        const player = (res as PlayerModalSuccess).player;
-        if (player.isConnected) {
-          return res;
-        } else {
-          return { error: 'This player is no longer connected to the server.' };
-        }
-      }else{
-        return { error: 'Unknown error :(' };
+      if (!res || typeof res !== "object") return { error: "Invalid player response." };
+      if ("error" in res) return res;
+      if (!res.player?.isConnected) {
+        return { error: "This player is no longer connected to the server." };
       }
+      return res;
     },
   }),
   forcePlayerRefresh: atom({
@@ -58,7 +50,7 @@ export const useForcePlayerRefresh = () =>
   useSetRecoilState(playerDetails.forcePlayerRefresh);
 
 export const useAssociatedPlayerValue = () =>
-  useRecoilValue<PlayerData>(playerDetails.associatedPlayer);
+  useRecoilValue(playerDetails.associatedPlayer);
 
 export const useSetAssociatedPlayer = () =>
-  useSetRecoilState<PlayerData>(playerDetails.associatedPlayer);
+  useSetRecoilState(playerDetails.associatedPlayer);

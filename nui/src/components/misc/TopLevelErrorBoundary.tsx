@@ -14,23 +14,18 @@ interface ErrorCompState {
   error: Error | null;
 }
 
-export class TopLevelErrorBoundary extends Component<any, ErrorCompState> {
-  state = {
+export class TopLevelErrorBoundary extends Component<React.PropsWithChildren, ErrorCompState> {
+  state: ErrorCompState = {
     hasError: false,
     error: null,
   };
-
-  constructor(props) {
-    super(props);
-    this.handleReloadClick.bind(this);
-  }
 
   componentDidUpdate() {
     if (this.state.hasError) fetchNui("focusInputs", true);
   }
 
-  static getDerivedStateFromError(error) {
-    return { hasError: true, error };
+  static getDerivedStateFromError(error: unknown): ErrorCompState {
+    return { hasError: true, error: error instanceof Error ? error : new Error(String(error)) };
   }
 
   handleReloadClick() {
@@ -50,7 +45,7 @@ export class TopLevelErrorBoundary extends Component<any, ErrorCompState> {
               message is shown below for developer reference.
               <br />
               <br />
-              <code style={{ color: "red" }}>{this.state.error.message}</code>
+              <code style={{ color: "red" }}>{this.state.error?.message}</code>
             </DialogContentText>
           </DialogContent>
           <DialogActions>

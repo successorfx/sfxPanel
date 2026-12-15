@@ -1,7 +1,6 @@
 import React, {
   ChangeEvent,
   createContext,
-  ReactEventHandler,
   ReactNode,
   useCallback,
   useContext,
@@ -53,7 +52,7 @@ interface DialogProviderContext {
   isDialogOpen: boolean;
 }
 
-const DialogContext = createContext(null);
+const DialogContext = createContext<DialogProviderContext | null>(null);
 
 const defaultDialogState = {
   description: "This is the default description for whatever",
@@ -116,8 +115,10 @@ export const DialogProvider: React.FC<DialogProviderProps> = ({ children }) => {
     setListenForExit(false);
   }, []);
 
-  const handleDialogClose: ReactEventHandler<{}> = useCallback((e) => {
-    e.stopPropagation();
+  const handleDialogClose = useCallback((e?: unknown) => {
+    if (e && typeof e === "object" && "stopPropagation" in e && typeof e.stopPropagation === "function") {
+      e.stopPropagation();
+    }
     setDialogOpen(false);
     setListenForExit(true);
   }, []);
@@ -218,5 +219,8 @@ export const DialogProvider: React.FC<DialogProviderProps> = ({ children }) => {
   );
 };
 
-export const useDialogContext = () =>
-  useContext<DialogProviderContext>(DialogContext);
+export const useDialogContext = () => {
+  const value = useContext(DialogContext);
+  if (!value) throw new Error("useDialogContext requires DialogProvider");
+  return value;
+};

@@ -1,5 +1,4 @@
-import { MutableRefObject, useEffect, useRef } from "react";
-import { debugLog } from "../utils/debugLog";
+import { useEffect, useRef } from "react";
 
 interface NuiMessageData<T = unknown> {
   action: string;
@@ -24,7 +23,7 @@ export const useNuiEvent = <T = any>(
   action: string,
   handler: (data: T) => void
 ) => {
-  const savedHandler: MutableRefObject<NuiHandlerSignature<T>> = useRef();
+  const savedHandler = useRef<NuiHandlerSignature<T>>(handler);
 
   // When handler value changes set mutable ref to handler val
   useEffect(() => {
@@ -33,15 +32,7 @@ export const useNuiEvent = <T = any>(
 
   useEffect(() => {
     const eventListener = (event: MessageEvent<NuiMessageData<T>>) => {
-      const { action: eventAction, data } = event.data;
-
-      if (savedHandler.current && savedHandler.current.call) {
-        if (eventAction === action) {
-          //omg this is so annoying!!!
-          // debugLog(action, data, "NuiMessageReceived");
-          savedHandler.current(data);
-        }
-      }
+      if (event.data?.action === action) savedHandler.current(event.data.data);
     };
 
     window.addEventListener("message", eventListener);
